@@ -10,7 +10,7 @@ Codex CLI (`codex`) を使ってコード作成・レビュー・デバッグな
 
 > **allowed-tools の用途説明**:
 > - `Bash(codex *)`: Codex CLI実行（バージョン確認・exec サブコマンド等）
-> - `Bash(test *)`: ファイル存在・サイズ確認
+> - `Bash(test *)`: ファイルの有無とサイズを確認
 
 ## 前提条件（必須）
 
@@ -33,11 +33,11 @@ codex exec -C /path/to/git-repo "hello"
 
 ## レビュー依頼時の必須設定
 
-**重要**: コードレビュー、計画レビュー、設計レビューなどを依頼する際は、**必ず**以下の設定を使用すること。これは例外なく適用される必須ルールである。
+**重要**: コードレビュー、計画レビュー、設計レビューなどを依頼する際は、例外なく**必ず**以下の設定を使用すること。
 
 - **モデル**: `gpt-5.5`（他のモデルを使用してはならない）
 - **推論レベル**: `medium`
-- **作業ディレクトリ**: `-C` オプションでgitリポジトリを指定（**必須**）
+- **作業ディレクトリ**: `-C` オプションでGitリポジトリを指定（**必須**）
 
 ```bash
 codex exec -m gpt-5.5 -c 'model_reasoning_effort="medium"' -C /path/to/git-repo "レビュー内容"
@@ -84,7 +84,7 @@ codex exec -m gpt-5.5 -c 'model_reasoning_effort="medium"' -C /path/to/git-repo 
 
 ### PRの差分をレビュー
 
-PR差分は事前に一時ファイルへ保存してから、ファイルパスで指定する。
+PRの差分は事前に一時ファイルへ保存し、そのファイルのパスを指定する。
 
 ```bash
 # Step 1: 差分を一時ファイルに保存（このスキルの scope 外、事前に実行すること）
@@ -128,7 +128,7 @@ codex exec --full-auto -C /path/to/project "Add error handling to all API endpoi
 |-----------|------|
 | `-m MODEL` | 使用するモデルを指定（レビュー時は `gpt-5.5` 必須） |
 | `-c KEY=VALUE` | 設定オプション。値はTOMLとして解釈される |
-| `-C DIR` | 作業ディレクトリを指定（**必須**: gitリポジトリ） |
+| `-C DIR` | 作業ディレクトリを指定（**必須**: Gitリポジトリ） |
 | `--full-auto` | サンドボックス内で自動実行を有効化 |
 
 ### Config Options (-c)
@@ -162,7 +162,7 @@ codex --version
 
 ### "Not inside a trusted directory" エラー
 
-**原因**: `-C` オプションでgitリポジトリを指定していない。
+**原因**: `-C` オプションでGitリポジトリを指定していない。
 
 **対処法**:
 ```bash
@@ -190,9 +190,9 @@ codex exec -m gpt-5.5 -c 'model_reasoning_effort="medium"' \
 ## Notes
 
 - Codex は `exec` サブコマンドで非対話的に実行される
-- デフォルトでは出力は標準出力に送られ、ファイルは変更されない
+- デフォルトでは結果が標準出力に送られ、ファイルは変更されない
 - `--full-auto` で自動実行を有効化できるが、変更内容の確認を推奨
-- **`-C` オプションでgitリポジトリを指定することが必須**
-- Model defaults は `~/.codex/config.toml` で設定可能
+- **`-C` オプションでGitリポジトリを指定することが必須**
+- モデルのデフォルト設定は `~/.codex/config.toml` で設定可能
 - **レビュー依頼時は必ず `-m gpt-5.5 -c 'model_reasoning_effort="medium"'` を指定すること**
 - **Claude Code環境ではパイプ/リダイレクト入力は使用不可** - 代わりにプロンプト内でファイルパスを指定
