@@ -2,7 +2,7 @@
 
 ## プロジェクト概要
 
-チーム共有のClaude Codeスキル集です。
+チームで共有するClaude Codeのスキル集です。
 
 ## 開発ガイドライン
 
@@ -12,7 +12,7 @@
 2. **allowed-tools を明示**: 必要なツールのみを許可
 3. **前提条件を明記**: 必要な外部ツールや認証要件を記載
 4. **テンプレートを参考にする**: `skills/_template/SKILL.md` の構造に従う
-5. **バリデーションを実行**: スキル追加・変更時は `bash scripts/validate-skills.sh` で検証（plugin.json + SKILL.md を検証）
+5. **バリデーションを実行**: スキルの追加・変更時は `bash scripts/validate-skills.sh` で plugin.json と SKILL.md を検証
 6. **バージョンを更新**: スキルの追加・変更時は `plugin.json` の `version` を必ず更新する（バージョニングルールは「バージョン管理」セクションを参照）
 
 ### allowed-tools パターン
@@ -22,13 +22,13 @@
 | 形式 | 説明 | 例 |
 |------|------|-----|
 | `ToolName` | ツール全体を許可 | `Read`, `Write` |
-| `ToolName(prefix *)` | 特定プレフィックスで始まるコマンドを許可 | `Bash(git diff *)` |
+| `ToolName(prefix *)` | 特定のプレフィックスで始まるコマンドを許可 | `Bash(git diff *)` |
 | `ToolName(**)` | ツールの全パターンを許可 | `Read(**)` |
 
 **よく使うパターン例**:
 - `Bash(git diff *)`: `git diff` コマンド
-- `Bash(gh pr view *)`: GitHub CLI の PR情報取得
-- `Bash(test *)`: ファイル存在・サイズ確認（`test -s path/to/file`）
+- `Bash(gh pr view *)`: GitHub CLI でPR情報を取得
+- `Bash(test *)`: ファイルの有無とサイズを確認（`test -s path/to/file`）
 
 ### ファイル構造
 
@@ -69,7 +69,7 @@ ai-plugins/
 
 ## Copilotレビューワークフロー
 
-このプロジェクトでは、品質担保のため以下の2つのタイミングでCopilotレビューを実施します。
+品質を確保するため、次の2つのタイミングでCopilotにレビューを依頼します。
 
 > **Note**: 以下のワークフローはClaude Code使用時のルールです。`ExitPlanMode`はClaude Codeのplan mode終了コマンド、`/ai-plugins:copilot-review`はこのプロジェクトで提供するスキルです。
 
@@ -98,8 +98,7 @@ flowchart TD
 ### planファイルについて
 
 - **保存場所**: `~/.claude/plans/` 配下（セッション領域）
-- **コミット対象外**: planファイルはリポジトリにコミットしない
-- planは作業の計画段階で使用し、実装完了後は不要となるため
+- **コミット対象外**: planファイルは計画段階で使い、実装完了後は不要になるため、リポジトリにコミットしない
 
 ### 1. Plan作成時のレビュー（必須）
 
@@ -124,7 +123,7 @@ copilot --model gpt-5.4 --add-dir ~/.claude/plans -s -p "planファイルパス 
 **手順**:
 1. 変更完了後、`/ai-plugins:copilot-review` スキルでレビューを依頼
 2. Copilotの指摘を確認し、妥当なものを反映
-3. レビュー対応後、コミットを実施
+3. レビュー対応後にコミット
 
 **レビューの哲学**:
 - レビュー指摘は「提案」であり「命令」ではない
